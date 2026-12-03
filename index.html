@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Guía SMIC para estudiantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: claro, didáctico, cercano; un aula bien diseñada.
+   IDEA: cada ficha es una tarjeta de color, como un set de fichas de estudio que se reparten en la sesión.
+   PICTURE: ilustraciones de línea índigo con rellenos lavanda: restaurante, balanza, hoja, histograma.
+   COLOUR and TYPE: violeta, lavanda, hielo, lima y verde bosque; Plus Jakarta Sans 800 para títulos.
+   LAYOUT: índice de fichas en dos partes, cada ficha abre con su tarjeta de color; una columna en móvil. */
+:root{
+  --violet:#6b4ef6;--violet-d:#4f33d6;--lav:#bdb4fb;--lilac:#e2defd;--ice:#e4f2f8;--lime:#eef59b;--forest:#0d3a32;--neon:#7cf29a;
+  --ink:#24166e;--text:#1c1640;--soft:#4a4470;--bg:#f7f6fc;--white:#fff;--line:#d9d5f2;
+  --ok:#1f7a4a;--mid:#8a6400;--bad:#b3261e;
+  --r:20px;--m:clamp(16px,4vw,40px);--max:1200px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-padding-top:120px}
+body{font-family:"Plus Jakarta Sans",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:clamp(1rem,.96rem + .2vw,1.0625rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--lav);color:var(--ink)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+a{color:var(--violet-d);text-underline-offset:3px}
+h1,h2,h3{font-weight:800;letter-spacing:-0.03em;line-height:1.05;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.4rem + 4.4vw,5rem)}
+h2{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem)}
+h3{font-size:clamp(1.2rem,1.05rem + .6vw,1.5rem);letter-spacing:-0.02em}
+p{max-width:66ch}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--m)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 1rem "Plus Jakarta Sans",Arial,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.btn:hover{background:var(--violet-d);transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--lilac)}
+svg.il{display:block;width:100%;height:auto}
+.il *{vector-effect:non-scaling-stroke}
+
+/* ---------- top nav ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(247,246,252,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:1.1rem;letter-spacing:-0.02em;white-space:nowrap}
+.brand span{color:var(--violet)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin-left:auto}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;border:1px solid var(--line);transition:background-color .2s,color .2s}
+.chips a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lilac);font-size:.75rem}
+.chips a:hover{background:var(--lilac)}
+.chips a[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips a[aria-current=true] b{background:var(--violet);color:#fff}
+.chips .sep{flex:none;width:1px;background:var(--line);margin:6px 4px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(20px,3vw,40px) 0 0}
+.hero-card{background:var(--violet);color:#fff;border-radius:calc(var(--r) + 8px);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:center;overflow:hidden}
+.hero-card h1{color:#fff}
+.hero-card p{font-size:clamp(1.1rem,1rem + .5vw,1.35rem);margin-top:20px;color:#efeaff;max-width:34ch}
+.hero-card .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero-card .il{max-width:440px;justify-self:center}
+
+/* ---------- index of fichas ---------- */
+.index{padding:clamp(56px,7vw,96px) 0 0}
+.index h2{margin-bottom:12px}
+.index>.wrap>p{font-size:1.15rem;color:var(--soft)}
+.part{margin-top:36px}
+.part-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.part-head h3{font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem)}
+.part-head span{color:var(--soft)}
+.tiles{display:grid;gap:14px}
+.tiles.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;border-radius:var(--r);padding:22px 22px 0;text-decoration:none;color:var(--ink);background:var(--bg-t);min-height:300px;overflow:hidden;transition:transform .35s var(--ease)}
+.tile:hover{transform:translateY(-6px)}
+.tile .n{font-weight:800;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.75)}
+.tile h4{font-size:clamp(1.25rem,1.1rem + .5vw,1.55rem);font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:14px}
+.tile p{font-size:.95rem;margin-top:8px;color:inherit;opacity:.85}
+.tile .il{margin-top:auto;padding-top:14px;max-width:200px;align-self:center}
+.tile.dark{color:#fff}.tile.dark .n{background:rgba(255,255,255,.16);color:#fff}
+.t1{--bg-t:var(--lilac)}.t2{--bg-t:var(--lav)}.t3{--bg-t:var(--lime)}
+.t4{--bg-t:var(--ice)}.t5{--bg-t:var(--lilac)}.t6{--bg-t:var(--forest)}.t7{--bg-t:var(--lav)}
+.t6 h4{color:var(--neon)}
+
+/* ---------- ficha sections ---------- */
+.ficha{padding:clamp(64px,8vw,120px) 0 0}
+.ficha-head{border-radius:var(--r);background:var(--bg-t);padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.ficha-head .tag{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;margin-bottom:14px;color:var(--ink)}
+.ficha-head .tag b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff}
+.ficha-head p{font-size:clamp(1.05rem,1rem + .3vw,1.2rem);margin-top:14px;color:var(--text)}
+.ficha-head .il{width:clamp(120px,16vw,200px)}
+.ficha-head.dark h2{color:#fff}.ficha-head.dark p,.ficha-head.dark .tag{color:#d8f5e3}.ficha-head.dark .tag b{background:var(--neon);color:var(--forest)}
+.body{margin-top:clamp(24px,3vw,40px)}
+.panel{background:#fff;border-radius:var(--r);padding:clamp(20px,3vw,32px);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lead{font-size:clamp(1.1rem,1rem + .45vw,1.3rem);line-height:1.5}
+.lead+.lead{margin-top:16px}
+.muted{color:var(--soft)}
+.small{font-size:.9rem}
+
+/* ficha 1 */
+.ask{display:flex;flex-direction:column;gap:6px}
+.ask .il{max-width:230px;margin:0 auto 8px}
+.ask .num{font-size:clamp(2.6rem,2rem + 2vw,3.6rem);font-weight:800;letter-spacing:-0.04em;line-height:1;color:var(--violet)}
+.ask h3{margin-top:4px}
+.ask .q{font-weight:700}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.scale div{border-radius:14px;background:var(--lilac);padding:12px 14px}
+.scale b{display:block;font-size:1.25rem;color:var(--ink)}
+.scale span{font-size:.85rem;color:var(--soft)}
+.scale div:nth-child(4),.scale div:nth-child(5){background:var(--lav)}
+
+/* number line svg */
+.nl{width:100%;height:auto;display:block}
+.rule-card{background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(22px,3vw,36px);margin-top:16px;display:flex;gap:20px;align-items:center}
+.rule-card p{font-size:clamp(1.2rem,1rem + 1vw,1.75rem);font-weight:800;letter-spacing:-0.02em;line-height:1.2;max-width:none}
+.rule-card .il{width:90px;flex:none}
+
+/* ficha 3 calc */
+.calc{display:grid;grid-template-columns:5fr 7fr;gap:16px;align-items:start}
+.field{margin-bottom:18px}
+.field label{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.field label output{font-size:1.3rem;color:var(--violet-d);font-variant-numeric:tabular-nums}
+.field small{display:block;color:var(--soft);font-size:.88rem}
+input[type=range]{width:100%;height:40px;accent-color:var(--violet);cursor:pointer}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button,.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 .92rem "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer;transition:background-color .2s,color .2s}
+.pills button:hover,.seg button:hover{background:var(--lilac)}
+.pills button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.verdict{margin-top:16px;border-radius:16px;padding:18px 20px;background:var(--vbg,#e3f4e9)}
+.verdict h4{font-size:1.25rem;font-weight:800;color:var(--v,var(--ok));letter-spacing:-0.01em}
+.verdict p{margin-top:4px}
+.mix{margin-top:14px;font-size:.92rem;color:var(--soft)}
+.mix b{color:var(--text)}
+.check{list-style:none;display:grid;gap:10px;margin-top:8px}
+.check li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.check li svg{width:28px;height:28px}
+
+/* ficha 4 */
+.steps{list-style:none;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ice);font-weight:800;color:var(--ink)}
+.steps b{color:var(--ink)}
+.ui{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.ui-bar{display:flex;justify-content:space-between;background:var(--ink);color:#fff;padding:10px 16px;font-size:.88rem;font-weight:700}
+.ui-title{font-weight:800;padding:14px 16px 8px;color:var(--ink)}
+.tbl-wrap{overflow-x:auto;padding:0 16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.92rem}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+thead th{color:var(--soft);font-weight:700;font-size:.82rem;text-align:right}
+tbody th{text-align:left;color:var(--ink)}
+td.dg{background:var(--lilac);font-weight:800;color:var(--ink)}
+.cap{font-size:.88rem;color:var(--soft);padding:12px 16px 16px}
+
+/* ficha 5 */
+.net input{width:4.6em;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font:16px "Plus Jakarta Sans",Arial,sans-serif;text-align:right;color:var(--text);background:var(--bg)}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.82rem;white-space:nowrap}
+.chip.ok{background:#e3f4e9;color:var(--ok)}.chip.mid{background:#fbf1cf;color:var(--mid)}.chip.bad{background:#fbe3e1;color:var(--bad)}
+.netsum{font-weight:800;padding:0 16px 4px;color:var(--ink)}
+
+/* ficha 6 histogram */
+.code{display:flex;gap:8px;flex-wrap:wrap}
+.bit{width:64px;border-radius:14px;background:#fff;border:1px solid rgba(255,255,255,.2);text-align:center;padding:10px 0 8px;font-size:2rem;font-weight:800;line-height:1;color:var(--forest)}
+.bit.on{background:var(--neon)}
+.bit small{display:block;font-size:.78rem;font-weight:700;margin-top:6px}
+.hx{display:grid;grid-template-columns:4fr 8fr;gap:16px;align-items:start}
+.ctl{display:grid;gap:20px}
+.ctl-label{font-weight:800;color:var(--ink);margin-bottom:8px}
+.bits{display:flex;flex-wrap:wrap;gap:6px}
+.bits button{min-width:58px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font:800 .9rem "Plus Jakarta Sans",Arial,sans-serif;cursor:pointer;line-height:1.15;transition:background-color .2s}
+.bits button span{display:block;font-weight:500;font-size:.8rem}
+.bits button[aria-pressed=true]{background:var(--forest);color:var(--neon);border-color:var(--forest)}
+.paste textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:16px/1.4 "Plus Jakarta Sans",Arial,sans-serif;background:var(--bg);resize:vertical}
+.paste label{display:block;font-size:.9rem;margin-bottom:6px}
+.paste-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:.9rem}
+.hist-head,.hrow{display:grid;grid-template-columns:3.2em 4.6em 1fr 3.6em 4.4em;gap:10px;align-items:center}
+.hist-head{font-size:.8rem;font-weight:700;color:var(--soft);padding:0 6px 8px;border-bottom:1px solid var(--line)}
+.hist-head span:nth-child(n+4){text-align:right}
+.hrows{display:grid}
+.hrow{padding:5px 6px;border-radius:10px;font-size:.9rem;font-variant-numeric:tabular-nums;cursor:default}
+.hrow:hover{background:var(--bg)}
+.hrow .k{font-weight:800;color:var(--ink)}
+.hrow .c{letter-spacing:.08em;color:var(--soft)}
+.hrow .bar{height:16px;border-radius:0 8px 8px 0;background:var(--lilac)}
+.hrow .bar i{display:block;height:100%;width:var(--w);border-radius:0 8px 8px 0;background:var(--lav);transition:width .5s var(--ease)}
+.hrow.core .bar i{background:var(--violet)}
+.hrow.bet{background:var(--lime)}
+.hrow.bet .bar i{background:var(--forest)}
+.hrow .p,.hrow .s{text-align:right}
+.hrow .s{color:var(--soft)}
+.more{margin-top:10px}
+.reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.reads div{border-radius:16px;background:var(--lilac);padding:14px 16px}
+.reads div:nth-child(3){background:var(--lime)}
+.reads span{display:block;font-size:.85rem;color:var(--soft)}
+.reads b{display:block;font-size:1.15rem;line-height:1.25;color:var(--ink);margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:.88rem}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.draft{margin-top:16px;border-radius:16px;background:var(--bg);padding:18px 20px;border:1px solid var(--line)}
+.draft p{margin:6px 0 14px}
+
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.keys div{border-radius:16px;background:#fff;border:1px solid var(--line);padding:14px 18px}
+.keys b{display:block;color:var(--ink);font-size:1.1rem}
+.keys span{font-size:.92rem;color:var(--soft)}
+/* ficha 7 */
+details{border-radius:16px;background:#fff;border:1px solid var(--line);padding:4px 20px}
+details+details{margin-top:10px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font-weight:800;color:var(--ink);font-size:1.08rem}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:22px;height:22px;transition:transform .3s var(--ease)}
+details[open] summary svg{transform:rotate(180deg)}
+details p{padding-bottom:16px;color:var(--text)}
+.sens{display:grid;gap:8px;padding:0 16px}
+.sens .r{display:grid;grid-template-columns:2.6em 1fr 3em;gap:10px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.sens .b{height:16px;border-radius:0 8px 8px 0;background:var(--lilac)}
+.sens .b i{display:block;height:100%;width:var(--w);border-radius:0 8px 8px 0;background:var(--violet)}
+.sens.dep .b i{background:var(--forest)}
+.sens .r span:last-child{text-align:right}
+
+/* footer */
+footer{margin-top:clamp(72px,9vw,128px);background:var(--forest);color:#d8f5e3}
+footer .wrap{padding-block:clamp(48px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+footer h2{color:var(--neon);font-size:clamp(1.6rem,1.2rem + 1.6vw,2.4rem)}
+footer p,footer li{font-size:.95rem;margin-top:12px}
+footer ul{list-style:none}
+footer a{color:var(--neon)}
+footer .imprint{grid-column:1/-1;font-size:.85rem;opacity:.8;border-top:1px solid rgba(255,255,255,.15);padding-top:20px}
+
+/* motion */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in,.no-js .rv{opacity:1;transform:none}
+.float{animation:float 6s ease-in-out infinite;transform-origin:center}
+@keyframes float{50%{transform:translateY(-6px)}}
+.mk{transition:transform .4s var(--ease)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.float{animation:none}.mk,.hrow .bar i,.tile,.btn{transition:none}}
+
+/* responsive */
+@media (max-width:980px){
+  .tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc,.hx{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero-card{grid-template-columns:1fr}
+  .hero-card .il{max-width:260px;order:-1}
+  .tiles.three,.tiles.four{grid-template-columns:1fr 1fr}
+  .tile{min-height:250px;padding:18px 18px 0}
+  .tile .il{max-width:150px}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .ficha-head{grid-template-columns:1fr}
+  .ficha-head .il{display:none}
+  .scale{grid-template-columns:1fr 1fr}
+  .scale div:last-child{grid-column:1/-1}
+  .reads,.keys{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .brand{font-size:1rem}
+  .top .wrap{flex-wrap:wrap;gap:0;min-height:0;padding-top:10px}
+  .chips{margin-left:0;width:100%;padding:8px 0 10px}
+}
+@media (max-width:440px){
+  .tiles.three,.tiles.four{grid-template-columns:1fr}
+  .tile{min-height:0;display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;padding:16px}
+  .tile .il{display:none}
+  .tile .n{grid-row:1/3;align-self:center}
+  .tile h4,.tile p{grid-column:2}
+  .tile h4{margin-top:0;font-size:1.15rem}
+  .tile p{margin-top:2px;font-size:.88rem}
+  .hist-head,.hrow{grid-template-columns:2.4em 3.9em 1fr 3.2em;gap:8px}
+  .hist-head span:nth-child(5),.hrow .s{display:none}
+  .net th:nth-child(5),.net td:nth-child(5){display:none}
+  .rule-card .il{display:none}
+  .code{flex-wrap:nowrap;gap:6px}.bit{width:auto;flex:1 1 0;font-size:1.6rem}
+  .bits button{min-width:0;flex:1 1 0}.bits{flex-wrap:nowrap}
+}
+</style>
+</head>
+<body class="no-js">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="shop" viewBox="0 0 240 200">
+    <path d="M30 186 H210" stroke="#24166e" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <rect x="44" y="76" width="152" height="110" fill="#fff" stroke="#24166e" stroke-width="3"/>
+    <path d="M36 76 L50 40 H190 L204 76 Z" fill="#bdb4fb" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M36 76 q15 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0 q14 18 28 0" fill="#fff" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="58" y="108" width="74" height="54" rx="4" fill="#e2defd" stroke="#24166e" stroke-width="3"/>
+    <rect x="148" y="106" width="34" height="80" fill="#6b4ef6" stroke="#24166e" stroke-width="3"/>
+    <circle cx="175" cy="148" r="3" fill="#fff"/>
+  </symbol>
+  <symbol id="tv" viewBox="0 0 70 52">
+    <rect x="2" y="2" width="66" height="40" rx="5" fill="#7cf29a" stroke="#24166e" stroke-width="3"/>
+    <path d="M35 2 V42" stroke="#24166e" stroke-width="2"/><circle cx="35" cy="22" r="8" fill="none" stroke="#24166e" stroke-width="2"/>
+    <circle cx="20" cy="16" r="4" fill="#fff" stroke="#24166e" stroke-width="2"/>
+    <path d="M28 42 l-6 8 M42 42 l6 8" stroke="#24166e" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 90 70">
+    <path d="M20 40 a14 14 0 0 1 6-26 a20 20 0 0 1 36 4 a12 12 0 0 1 8 22 Z" fill="#e2defd" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M28 50 l-4 10 M46 50 l-4 10 M64 50 l-4 10" stroke="#6b4ef6" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="scale" viewBox="0 0 240 200">
+    <path d="M120 34 V176 M80 186 H160" stroke="#24166e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 60 H200" stroke="#24166e" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="120" cy="30" r="10" fill="#eef59b" stroke="#24166e" stroke-width="3"/>
+    <path d="M40 60 L18 120 H62 Z M200 60 L178 120 H222 Z" fill="none" stroke="#24166e" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M14 120 a26 16 0 0 0 52 0 Z" fill="#bdb4fb" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M174 120 a26 16 0 0 0 52 0 Z" fill="#bdb4fb" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+    <text x="40" y="112" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-weight="800" font-size="20" fill="#24166e">0,5</text>
+    <text x="200" y="112" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-weight="800" font-size="20" fill="#24166e">0,9</text>
+    <rect x="94" y="132" width="52" height="30" rx="15" fill="#fff" stroke="#24166e" stroke-width="3"/>
+    <text x="120" y="153" text-anchor="middle" font-family="Plus Jakarta Sans,Arial" font-weight="800" font-size="18" fill="#6b4ef6">0,7</text>
+  </symbol>
+  <symbol id="sheet" viewBox="0 0 200 200">
+    <rect x="44" y="26" width="112" height="152" rx="10" fill="#fff" stroke="#24166e" stroke-width="3"/>
+    <rect x="76" y="16" width="48" height="22" rx="6" fill="#bdb4fb" stroke="#24166e" stroke-width="3"/>
+    <path d="M62 66 l8 8 l14 -16 M62 102 l8 8 l14 -16 M62 138 l8 8 l14 -16" fill="none" stroke="#6b4ef6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M96 68 H138 M96 104 H132 M96 140 H136" stroke="#24166e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M150 150 l30 -54 l12 7 l-30 54 l-14 8 Z" fill="#eef59b" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="slider" viewBox="0 0 200 200">
+    <rect x="22" y="40" width="156" height="120" rx="14" fill="#fff" stroke="#24166e" stroke-width="3"/>
+    <path d="M44 80 H156 M44 120 H156" stroke="#bdb4fb" stroke-width="6" stroke-linecap="round"/>
+    <path d="M44 80 H118 M44 120 H82" stroke="#24166e" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="118" cy="80" r="11" fill="#6b4ef6" stroke="#24166e" stroke-width="3"/>
+    <circle cx="82" cy="120" r="11" fill="#eef59b" stroke="#24166e" stroke-width="3"/>
+  </symbol>
+  <symbol id="laptop" viewBox="0 0 220 180">
+    <rect x="40" y="30" width="140" height="96" rx="8" fill="#fff" stroke="#24166e" stroke-width="3"/>
+    <path d="M24 140 H196 L186 126 H34 Z" fill="#bdb4fb" stroke="#24166e" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#e2defd" stroke="#24166e" stroke-width="2"><rect x="56" y="46" width="24" height="16"/><rect x="80" y="46" width="24" height="16"/><rect x="104" y="46" width="24" height="16"/><rect x="128" y="46" width="24" height="16"/>
+    <rect x="56" y="62" width="24" height="16"/><rect x="80" y="62" width="24" height="16" fill="#6b4ef6"/><rect x="104" y="62" width="24" height="16"/><rect x="128" y="62" width="24" height="16"/>
+    <rect x="56" y="78" width="24" height="16"/><rect x="80" y="78" width="24" height="16"/><rect x="104" y="78" width="24" height="16" fill="#6b4ef6"/><rect x="128" y="78" width="24" height="16"/></g>
+    <path d="M56 106 H124" stroke="#24166e" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="compare" viewBox="0 0 200 200">
+    <rect x="30" y="40" width="64" height="120" rx="12" fill="#fff" stroke="#24166e" stroke-width="3"/>
+    <rect x="106" y="40" width="64" height="120" rx="12" fill="#e2defd" stroke="#24166e" stroke-width="3"/>
+    <path d="M44 70 H80 M44 96 H74 M44 122 H80 M120 70 H156 M120 96 H150 M120 122 H156" stroke="#24166e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M86 176 q14 12 28 0" fill="none" stroke="#6b4ef6" stroke-width="4" stroke-linecap="round"/>
+    <path d="M108 170 l6 6 l-8 4" fill="none" stroke="#6b4ef6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="hbars" viewBox="0 0 220 200">
+    <path d="M40 24 V176 H200" fill="none" stroke="#7cf29a" stroke-width="3" stroke-linecap="round"/>
+    <rect x="42" y="40" width="140" height="20" rx="10" fill="#7cf29a"/>
+    <rect x="42" y="72" width="104" height="20" rx="10" fill="#7cf29a"/>
+    <rect x="42" y="104" width="70" height="20" rx="10" fill="#7cf29a" opacity=".6"/>
+    <rect x="42" y="136" width="40" height="20" rx="10" fill="#7cf29a" opacity=".35"/>
+    <path d="M186 66 q20 -30 6 -48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M186 16 l8 3 l-3 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="lens" viewBox="0 0 200 200">
+    <circle cx="88" cy="88" r="52" fill="#fff" stroke="#24166e" stroke-width="4"/>
+    <path d="M126 126 l44 44" stroke="#24166e" stroke-width="12" stroke-linecap="round"/>
+    <path d="M62 90 l16 16 l30 -34" fill="none" stroke="#6b4ef6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ok" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#e2defd"/><path d="M8 14 l4 4 l8 -9" fill="none" stroke="#6b4ef6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 22 22"><path d="M5 8 l6 6 l6 -6" fill="none" stroke="#24166e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Guía <span>SMIC</span></a>
+    <nav class="chips" aria-label="Fichas de la guía" id="chips">
+      <a href="#f1"><b>1</b>Calificación</a>
+      <a href="#f2"><b>2</b>Coherencia</a>
+      <a href="#f3"><b>3</b>Verificador</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="#f4"><b>4</b>Ingreso</a>
+      <a href="#f5"><b>5</b>Brutas y netas</a>
+      <a href="#f6"><b>6</b>Histograma</a>
+      <a href="#f7"><b>7</b>Validación</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <div>
+        <h1 class="rv">Guía SMIC</h1>
+        <p class="rv" style="--d:80ms">Para estudiantes de prospectiva. Calificación de expertos e interpretación de resultados con el software SMIC-Prob-Expert de LIPSOR, aplicada a las variables estratégicas del escenario apuesta.</p>
+        <div class="actions rv" style="--d:160ms">
+          <a class="btn light" href="#f1">Calificación de expertos</a>
+          <a class="btn" href="#f4">Resultados con software</a>
+        </div>
+      </div>
+      <svg class="il rv float" style="--d:120ms" viewBox="0 0 240 200" role="img" aria-label="Balanza con 0,5 y 0,9 en los platos y 0,7 en el centro"><use href="#scale"/></svg>
+    </div>
+  </div>
+</section>
+
+<section class="index" aria-labelledby="idx">
+  <div class="wrap">
+    <h2 id="idx" class="rv">Fichas</h2>
+
+    <div class="part">
+      <div class="part-head rv"><h3>Parte 1 · Calificación de expertos</h3><span>Cómo guiar y validar la coherencia de las calificaciones</span></div>
+      <div class="tiles three">
+        <a class="tile t1 rv" href="#f1"><span class="n">1</span><h4>Qué califica el experto</h4><p>Probabilidad simple y condicionadas de cada variable.</p><svg class="il" viewBox="0 0 240 200" aria-hidden="true"><use href="#shop"/></svg></a>
+        <a class="tile t2 rv" style="--d:60ms" href="#f2"><span class="n">2</span><h4>Regla de coherencia</h4><p>Relación entre la probabilidad simple y las condicionadas.</p><svg class="il" viewBox="0 0 240 200" aria-hidden="true"><use href="#scale"/></svg></a>
+        <a class="tile t3 rv" style="--d:120ms" href="#f3"><span class="n">3</span><h4>Verificador de coherencia</h4><p>Prueba de una fila de calificación.</p><svg class="il" viewBox="0 0 200 200" aria-hidden="true"><use href="#slider"/></svg></a>
+      </div>
+    </div>
+
+    <div class="part">
+      <div class="part-head rv"><h3>Parte 2 · Interpretación de resultados con software</h3><span>SMIC-Prob-Expert de LIPSOR</span></div>
+      <div class="tiles four">
+        <a class="tile t4 rv" href="#f4"><span class="n">4</span><h4>Ingreso de datos</h4><p>Variables, expertos y probabilidades.</p><svg class="il" viewBox="0 0 220 180" aria-hidden="true"><use href="#laptop"/></svg></a>
+        <a class="tile t5 rv" style="--d:60ms" href="#f5"><span class="n">5</span><h4>Probabilidades brutas y netas</h4><p>Comparación por experto y por variable.</p><svg class="il" viewBox="0 0 200 200" aria-hidden="true"><use href="#compare"/></svg></a>
+        <a class="tile t6 dark rv" style="--d:120ms" href="#f6"><span class="n">6</span><h4>Histograma de escenarios</h4><p>Probabilidad de cada combinación.</p><svg class="il" viewBox="0 0 220 200" aria-hidden="true"><use href="#hbars"/></svg></a>
+        <a class="tile t7 rv" style="--d:180ms" href="#f7"><span class="n">7</span><h4>Validación de resultados</h4><p>Puntos de revisión del ejercicio.</p><svg class="il" viewBox="0 0 200 200" aria-hidden="true"><use href="#lens"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 1 -->
+<section class="ficha" id="f1" aria-labelledby="h1f">
+  <div class="wrap">
+    <div class="ficha-head rv" style="background:var(--lilac)">
+      <div><span class="tag"><b>1</b>Parte 1 · Calificación de expertos</span><h2 id="h1f">Qué califica el experto</h2>
+      <p>Cada evento del SMIC es la hipótesis que una variable estratégica toma en el escenario apuesta, por ejemplo V1-H2. Para cada pareja de variables, A y B, el experto da tres números entre 0 y 1.</p></div>
+      <svg class="il" viewBox="0 0 240 200" aria-hidden="true"><use href="#shop"/></svg>
+    </div>
+    <div class="body grid3">
+      <article class="panel ask rv">
+        <svg class="il" viewBox="0 0 240 200" role="img" aria-label="Restaurante en un día cualquiera"><use href="#shop"/></svg>
+        <h3>Probabilidad simple</h3><div class="num">0,7</div>
+        <p class="q">¿Qué tan probable es que se cumpla la hipótesis de A?</p>
+        <p class="muted small">Ejemplo: que un restaurante se llene el sábado.</p>
+      </article>
+      <article class="panel ask rv" style="--d:80ms">
+        <svg class="il" viewBox="0 0 240 200" role="img" aria-label="Restaurante con un partido en el televisor"><use href="#shop"/><use href="#tv" x="66" y="112" width="58" height="44" class="float"/></svg>
+        <h3>Condicionada si realización</h3><div class="num">0,9</div>
+        <p class="q">¿Qué tan probable es A si se cumple la hipótesis de B?</p>
+        <p class="muted small">Ejemplo: que se llene si hay partido de la Selección.</p>
+      </article>
+      <article class="panel ask rv" style="--d:160ms">
+        <svg class="il" viewBox="0 0 240 200" role="img" aria-label="Restaurante sin partido"><use href="#shop"/><rect x="68" y="116" width="54" height="36" rx="5" fill="#fff" stroke="#24166e" stroke-width="3"/></svg>
+        <h3>Condicionada si no realización</h3><div class="num">0,5</div>
+        <p class="q">¿Qué tan probable es A si no se cumple la hipótesis de B?</p>
+        <p class="muted small">Ejemplo: que se llene si no hay partido.</p>
+      </article>
+    </div>
+    <div class="panel rv" style="margin-top:16px">
+      <h3>Escala de calificación</h3>
+      <div class="scale">
+        <div><b>0,1</b><span>Muy improbable</span></div><div><b>0,3</b><span>Improbable</span></div><div><b>0,5</b><span>Tan probable como improbable</span></div><div><b>0,7</b><span>Probable</span></div><div><b>0,9</b><span>Muy probable</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 2 -->
+<section class="ficha" id="f2" aria-labelledby="h2f">
+  <div class="wrap">
+    <div class="ficha-head rv" style="background:var(--lav)">
+      <div><span class="tag"><b>2</b>Parte 1 · Calificación de expertos</span><h2 id="h2f">Regla de coherencia</h2>
+      <p>La probabilidad simple de A combina sus dos condicionadas. Por eso su valor queda entre las dos.</p></div>
+      <svg class="il" viewBox="0 0 240 200" aria-hidden="true"><use href="#scale"/></svg>
+    </div>
+    <div class="body grid2">
+      <figure class="panel rv">
+        <h3>B favorece a A</h3>
+        <p class="muted small" style="margin:6px 0 10px">Condicionada si realización arriba, si no realización abajo.</p>
+        <svg class="nl" viewBox="0 0 600 220" role="img" aria-label="Recta de 0 a 1: si no realización 0,5, simple 0,7, si realización 0,9">
+          <use href="#tv" x="478" y="0" width="56" height="40"/>
+          <rect x="40" y="120" width="520" height="12" rx="6" fill="#e2defd"/><rect x="300" y="114" width="208" height="24" rx="12" fill="#6b4ef6"/>
+          <g font-family="Plus Jakarta Sans,Arial" text-anchor="middle"><text x="40" y="168" font-size="18" fill="#4a4470">0</text><text x="560" y="168" font-size="18" fill="#4a4470">1</text>
+          <text x="300" y="98" font-size="22" font-weight="800" fill="#24166e">0,5</text><text x="300" y="72" font-size="16" fill="#4a4470">Si no realización</text>
+          <text x="508" y="98" font-size="22" font-weight="800" fill="#24166e">0,9</text>
+          <circle cx="404" cy="126" r="18" fill="#eef59b" stroke="#24166e" stroke-width="4"/>
+          <text x="404" y="186" font-size="26" font-weight="800" fill="#24166e">0,7</text><text x="404" y="210" font-size="16" fill="#4a4470">Simple</text></g>
+        </svg>
+      </figure>
+      <figure class="panel rv" style="--d:80ms">
+        <h3>B frena a A</h3>
+        <p class="muted small" style="margin:6px 0 10px">Condicionada si realización abajo, si no realización arriba.</p>
+        <svg class="nl" viewBox="0 0 600 220" role="img" aria-label="Recta de 0 a 1: si realización 0,5, simple 0,7, si no realización 0,8">
+          <use href="#cloud" x="268" y="0" width="64" height="50"/>
+          <rect x="40" y="120" width="520" height="12" rx="6" fill="#e2defd"/><rect x="300" y="114" width="156" height="24" rx="12" fill="#6b4ef6"/>
+          <g font-family="Plus Jakarta Sans,Arial" text-anchor="middle"><text x="40" y="168" font-size="18" fill="#4a4470">0</text><text x="560" y="168" font-size="18" fill="#4a4470">1</text>
+          <text x="300" y="98" font-size="22" font-weight="800" fill="#24166e">0,5</text>
+          <text x="456" y="98" font-size="22" font-weight="800" fill="#24166e">0,8</text><text x="456" y="72" font-size="16" fill="#4a4470">Si no realización</text>
+          <circle cx="404" cy="126" r="18" fill="#eef59b" stroke="#24166e" stroke-width="4"/>
+          <text x="404" y="186" font-size="26" font-weight="800" fill="#24166e">0,7</text><text x="404" y="210" font-size="16" fill="#4a4470">Simple</text></g>
+        </svg>
+      </figure>
+    </div>
+    <div class="rule-card rv">
+      <svg class="il" viewBox="0 0 240 200" aria-hidden="true"><use href="#scale"/></svg>
+      <p>P(A) queda entre P(A/B) y P(A/no B). Si B no influye en A, los tres valores son iguales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 3 -->
+<section class="ficha" id="f3" aria-labelledby="h3f">
+  <div class="wrap">
+    <div class="ficha-head rv" style="background:var(--lime)">
+      <div><span class="tag"><b>3</b>Parte 1 · Calificación de expertos</span><h2 id="h3f">Verificador de coherencia</h2>
+      <p>Ingrese una fila de calificación de un experto.</p></div>
+      <svg class="il" viewBox="0 0 200 200" aria-hidden="true"><use href="#slider"/></svg>
+    </div>
+    <div class="body calc">
+      <form class="panel rv" onsubmit="return false" aria-label="Fila de calificación">
+        <h3 style="margin-bottom:16px">Fila de calificación</h3>
+        <div class="field"><label for="pa">P(A) simple <output id="opa">0,7</output></label><input type="range" id="pa" min="0" max="1" step="0.05" value="0.7"></div>
+        <div class="field"><label for="c1">P(A/B) si realización <output id="oc1">0,9</output></label><input type="range" id="c1" min="0" max="1" step="0.05" value="0.9"></div>
+        <div class="field"><label for="c0">P(A/no B) si no realización <output id="oc0">0,5</output></label><input type="range" id="c0" min="0" max="1" step="0.05" value="0.5"></div>
+        <div class="field"><label for="pb">P(B) simple <output id="opb">0,5</output></label><input type="range" id="pb" min="0" max="1" step="0.05" value="0.5"></div>
+        <p class="ctl-label">Ejemplos</p>
+        <div class="pills" id="presets">
+          <button type="button" data-v="0.7,0.9,0.5,0.5" aria-pressed="true">B favorece</button>
+          <button type="button" data-v="0.7,0.5,0.8,0.35">B frena</button>
+          <button type="button" data-v="0.6,0.6,0.6,0.5">Sin relación</button>
+          <button type="button" data-v="0.7,0.9,0.8,0.5">Incoherente</button>
+        </div>
+      </form>
+      <div class="rv" style="--d:100ms">
+        <div class="panel" aria-live="polite">
+          <svg class="nl" viewBox="0 0 600 250" role="img" aria-labelledby="lineDesc"><desc id="lineDesc">Recta de 0 a 1 con las tres calificaciones de A.</desc>
+            <rect x="40" y="134" width="520" height="12" rx="6" fill="#e2defd"/>
+            <rect id="zone" x="300" y="128" width="208" height="24" rx="12" fill="#6b4ef6"/>
+            <g font-family="Plus Jakarta Sans,Arial" font-size="18" fill="#4a4470" text-anchor="middle"><text x="40" y="184">0</text><text x="300" y="184">0,5</text><text x="560" y="184">1</text></g>
+            <g id="m1" class="mk" font-family="Plus Jakarta Sans,Arial" text-anchor="middle"><path d="M0 120 v-26" stroke="#24166e" stroke-width="3"/><text y="80" font-size="22" font-weight="800" fill="#24166e" class="v">0,9</text><text y="54" font-size="16" fill="#4a4470">P(A/B)</text></g>
+            <g id="m0" class="mk" font-family="Plus Jakarta Sans,Arial" text-anchor="middle"><path d="M0 120 v-26" stroke="#24166e" stroke-width="3"/><text y="80" font-size="22" font-weight="800" fill="#24166e" class="v">0,5</text><text y="54" font-size="16" fill="#4a4470">P(A/no B)</text></g>
+            <g id="ma" class="mk" font-family="Plus Jakarta Sans,Arial" text-anchor="middle"><circle cy="140" r="18" fill="#eef59b" stroke="#24166e" stroke-width="4" id="dot"/><text y="216" font-size="26" font-weight="800" fill="#24166e" class="v">0,7</text><text y="240" font-size="16" fill="#4a4470">P(A)</text></g>
+          </svg>
+          <div class="verdict" id="verdict"><h4>Coherente</h4><p></p></div>
+          <p class="mix" id="mix"></p>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Revisión por fila</h3>
+          <ul class="check">
+            <li><svg aria-hidden="true"><use href="#ok"/></svg><span>B favorece a A: P(A/B) mayor que P(A) y P(A/no B) menor.</span></li>
+            <li><svg aria-hidden="true"><use href="#ok"/></svg><span>B frena a A: P(A/B) menor que P(A) y P(A/no B) mayor.</span></li>
+            <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sin relación: los tres valores iguales.</span></li>
+            <li><svg aria-hidden="true"><use href="#ok"/></svg><span>Incoherente: las dos condicionadas del mismo lado de P(A).</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 4 -->
+<section class="ficha" id="f4" aria-labelledby="h4f">
+  <div class="wrap">
+    <div class="ficha-head rv" style="background:var(--ice)">
+      <div><span class="tag"><b>4</b>Parte 2 · Interpretación de resultados con software</span><h2 id="h4f">Ingreso de datos en SMIC-Prob-Expert</h2>
+      <p>Pasos para cargar el ejercicio en el software de LIPSOR.</p></div>
+      <svg class="il" viewBox="0 0 220 180" aria-hidden="true"><use href="#laptop"/></svg>
+    </div>
+    <div class="body grid2">
+      <div class="panel rv">
+        <ol class="steps">
+          <li><span><b>Eventos.</b> Registre las variables estratégicas. Para cada una, el evento es la hipótesis que toma en el escenario apuesta (V1-H2, V2-H1, V3-H3…). Con 6 variables el programa calcula 64 escenarios.</span></li>
+          <li><span><b>Expertos.</b> Registre a cada experto por separado.</span></li>
+          <li><span><b>Probabilidades simples.</b> Una por variable y por experto.</span></li>
+          <li><span><b>Condicionadas si realización.</b> Matriz de P(i/j).</span></li>
+          <li><span><b>Condicionadas si no realización.</b> Matriz de P(i/no j).</span></li>
+          <li><span><b>Resultados.</b> Datos brutos, datos netos, histograma de escenarios y sensibilidad.</span></li>
+        </ol>
+      </div>
+      <figure class="ui rv" style="--d:100ms" data-ui>
+        <div class="ui-bar"><span>SMIC-Prob-Expert</span><span>Experto 1</span></div>
+        <p class="ui-title">Probabilidades condicionales si realización</p>
+        <div class="tbl-wrap"><table aria-label="Matriz de ejemplo: fila i, columna j">
+          <thead><tr><th scope="col" style="text-align:left">i \ j</th><th scope="col">V1</th><th scope="col">V2</th><th scope="col">V3</th><th scope="col">V4</th><th scope="col">V5</th><th scope="col">V6</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">V1-H2</th><td class="dg">0,70</td><td>0,80</td><td>0,75</td><td>0,70</td><td>0,85</td><td>0,75</td></tr>
+            <tr><th scope="row">V2-H1</th><td>0,70</td><td class="dg">0,60</td><td>0,65</td><td>0,50</td><td>0,70</td><td>0,60</td></tr>
+            <tr><th scope="row">V3-H3</th><td>0,55</td><td>0,55</td><td class="dg">0,50</td><td>0,60</td><td>0,45</td><td>0,55</td></tr>
+            <tr><th scope="row">V4-H1</th><td>0,40</td><td>0,35</td><td>0,45</td><td class="dg">0,40</td><td>0,50</td><td>0,45</td></tr>
+            <tr><th scope="row">V5-H2</th><td>0,75</td><td>0,75</td><td>0,60</td><td>0,80</td><td class="dg">0,65</td><td>0,70</td></tr>
+            <tr><th scope="row">V6-H1</th><td>0,55</td><td>0,50</td><td>0,50</td><td>0,55</td><td>0,50</td><td class="dg">0,45</td></tr>
+          </tbody></table></div>
+        <figcaption class="cap">Fila: variable i. Columna: variable j. La diagonal repite la probabilidad simple. Números de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 5 -->
+<section class="ficha" id="f5" aria-labelledby="h5f">
+  <div class="wrap">
+    <div class="ficha-head rv" style="background:var(--lilac)">
+      <div><span class="tag"><b>5</b>Parte 2 · Interpretación de resultados con software</span><h2 id="h5f">Probabilidades brutas y netas</h2>
+      <p>Brutas: las que calificó el experto. Netas: las que el software ajusta para cumplir las reglas de la probabilidad, lo más cerca posible de las brutas.</p></div>
+      <svg class="il" viewBox="0 0 200 200" aria-hidden="true"><use href="#compare"/></svg>
+    </div>
+    <div class="body">
+      <div class="ui rv" data-ui>
+        <div class="ui-bar"><span>Probabilidades simples</span><span>Editable</span></div>
+        <p class="ui-title">Brutas y netas de un experto</p>
+        <div class="tbl-wrap"><table class="net">
+          <thead><tr><th scope="col" style="text-align:left">Variable</th><th scope="col">Bruta</th><th scope="col">Neta</th><th scope="col">Diferencia</th></tr></thead>
+          <tbody id="netRows"></tbody></table></div>
+        <p class="cap">Números de ejemplo. Reemplácelos con los del software.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 6 -->
+<section class="ficha" id="f6" aria-labelledby="h6f">
+  <div class="wrap">
+    <div class="ficha-head dark rv" style="background:var(--forest)">
+      <div><span class="tag"><b>6</b>Parte 2 · Interpretación de resultados con software</span><h2 id="h6f">Histograma de escenarios</h2>
+      <p>Una barra por escenario. Cada escenario combina las variables cuya hipótesis apuesta se cumple (1) o no se cumple (0).</p>
+      <div class="code" style="margin-top:20px" aria-label="Código de ejemplo 110110">
+        <span class="bit on">1<small>V1</small></span><span class="bit on">1<small>V2</small></span><span class="bit">0<small>V3</small></span><span class="bit on">1<small>V4</small></span><span class="bit on">1<small>V5</small></span><span class="bit">0<small>V6</small></span>
+      </div></div>
+      <svg class="il" viewBox="0 0 220 200" aria-hidden="true"><use href="#hbars"/></svg>
+    </div>
+    <div class="keys rv">
+      <div><b>Escenario 1 · 111111</b><span>Escenario apuesta: se cumplen las hipótesis de las 6 variables.</span></div>
+      <div><b>Escenario 64 · 000000</b><span>No se cumple ninguna.</span></div>
+    </div>
+    <div class="body hx">
+      <div class="panel ctl rv">
+        <div><p class="ctl-label">Datos</p>
+          <div class="pills seg"><button type="button" id="srcDemo" aria-pressed="true">Ejemplo</button><button type="button" id="srcPaste" aria-pressed="false">Pegar resultados</button></div>
+        </div>
+        <div class="paste" id="pasteBox" hidden>
+          <label for="pasteArea">Una línea por escenario: código y probabilidad.</label>
+          <textarea id="pasteArea" rows="6" placeholder="111111  0,182&#10;111110  0,094&#10;110111  0,071"></textarea>
+          <div class="paste-row"><button type="button" class="btn" id="pasteGo">Leer datos</button><span id="pasteMsg" aria-live="polite"></span></div>
+        </div>
+        <div><p class="ctl-label">Orden</p>
+          <div class="pills seg"><button type="button" id="ordProb" aria-pressed="true">De mayor a menor</button><button type="button" id="ordNum" aria-pressed="false">Por número</button></div>
+        </div>
+        <div class="field" style="margin:0"><label for="cut">Cobertura del núcleo <output id="ocut">80 %</output></label><input type="range" id="cut" min="50" max="95" step="5" value="80"></div>
+      </div>
+      <div class="rv" style="--d:100ms">
+        <div class="ui" data-ui>
+          <div class="ui-bar"><span>Histograma de escenarios</span><span id="dataTag">Datos de ejemplo</span></div>
+          <div style="padding:14px 10px 6px">
+            <div class="hist-head" aria-hidden="true"><span>N.º</span><span>Código</span><span>Probabilidad</span><span>Valor</span><span>Suma</span></div>
+            <div class="hrows" id="hrows" role="list" aria-label="Escenarios con su probabilidad"></div>
+            <div class="more"><button type="button" class="btn light" id="moreBtn" style="border:1px solid var(--line)">Ver todos</button></div>
+          </div>
+          <div class="legend" style="padding:0 16px 16px"><span><i class="lg" style="background:var(--violet)"></i>Núcleo</span><span><i class="lg" style="background:var(--forest)"></i>Escenario apuesta</span><span><i class="lg" style="background:var(--lav)"></i>Resto</span></div>
+        </div>
+        <div class="reads">
+          <div><span>Escenario más probable</span><b id="rTop"></b></div>
+          <div><span>Núcleo</span><b id="rCore"></b></div>
+          <div><span>Escenario apuesta</span><b id="rBet"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA 7 -->
+<section class="ficha" id="f7" aria-labelledby="h7f">
+  <div class="wrap">
+    <div class="ficha-head rv" style="background:var(--lav)">
+      <div><span class="tag"><b>7</b>Parte 2 · Interpretación de resultados con software</span><h2 id="h7f">Validación de resultados</h2>
+      <p>Puntos de revisión del ejercicio.</p></div>
+      <svg class="il" viewBox="0 0 200 200" aria-hidden="true"><use href="#lens"/></svg>
+    </div>
+    <div class="body grid2">
+      <div class="rv">
+        <details open><summary>Brutas y netas<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Diferencia entre bruta y neta por experto y por variable.</p></details>
+        <details><summary>Núcleo de escenarios<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Número de escenarios que suman el 80 %. Referencia de Godet: un tercio de los escenarios posibles.</p></details>
+        <details><summary>Escenario apuesta<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Puesto y probabilidad del escenario 111111.</p></details>
+        <details><summary>Escenario más probable<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Código y variables en las que difiere del escenario apuesta (posiciones en 0).</p></details>
+        <details><summary>Sensibilidad<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Variables más influyentes y más dependientes.</p></details>
+        <details><summary>Expertos<svg aria-hidden="true"><use href="#chev"/></svg></summary><p>Histograma de cada experto frente al del conjunto.</p></details>
+      </div>
+      <figure class="ui rv" style="--d:100ms" data-ui>
+        <div class="ui-bar"><span>Sensibilidad</span><span>Conjunto de expertos</span></div>
+        <p class="ui-title">Influencia</p>
+        <div class="sens" id="sensInf"></div>
+        <p class="ui-title" style="margin-top:10px">Dependencia</p>
+        <div class="sens dep" id="sensDep"></div>
+        <figcaption class="cap">Números de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Guía SMIC</h2>
+      <p>Guía para estudiantes de la Maestría en Prospectiva, Universidad Externado de Colombia.</p>
+    </div>
+    <div>
+      <h2>Fuentes del método</h2>
+      <ul>
+        <li>Godet, M., Monti, R., Meunier, F. y Roubelat, F. (2000). La caja de herramientas de la prospectiva estratégica. Cuadernos de LIPSOR.</li>
+        <li>Godet, M. y Durance, P. (2007). Prospectiva estratégica: problemas y métodos. Cuaderno de LIPSOR n.º 20. Ficha Impactos cruzados probabilizados, SMIC-Prob-Expert.</li>
+        <li><a href="https://hal-lara.archives-ouvertes.fr/hal-02185401/document">Consultar La caja de herramientas en HAL</a></li>
+      </ul>
+    </div>
+    <p class="imprint">Ejemplos y números con fines didácticos.</p>
+  </div>
+</footer>
+
+<script>
+{
+document.body.classList.remove('no-js');
+const $=id=>document.getElementById(id);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:rm?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))});
+// nav current
+const links=[...document.querySelectorAll('#chips a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.setAttribute('aria-current',l.getAttribute('href')==='#'+e.target.id));const cur=links.find(l=>l.getAttribute('href')==='#'+e.target.id);if(cur){const c=$('chips');c.scrollTo({left:cur.offsetLeft-c.clientWidth/2+cur.offsetWidth/2,behavior:rm?'auto':'smooth'})}}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.ficha').forEach(s=>so.observe(s));
+
+// ---- calculadora
+const f=v=>v.toFixed(2).replace(/0$/,'').replace('.',',');
+const X=v=>40+v*520, ids=['pa','c1','c0','pb'];
+function setVals(a){ids.forEach((id,i)=>$(id).value=a[i]);update()}
+function update(){
+  const a=+$('pa').value,c1=+$('c1').value,c0=+$('c0').value,pb=+$('pb').value;
+  $('opa').value=f(a);$('oc1').value=f(c1);$('oc0').value=f(c0);$('opb').value=f(pb);
+  const lo=Math.min(c0,c1),hi=Math.max(c0,c1);
+  $('zone').setAttribute('x',X(lo));$('zone').setAttribute('width',Math.max(4,(hi-lo)*520));
+  const place=(g,v)=>{g.setAttribute('transform',`translate(${X(v)} 0)`);g.querySelector('.v').textContent=f(v)};
+  place($('m1'),c1);place($('m0'),c0);place($('ma'),a);
+  const hiG=c1>=c0?$('m1'):$('m0'),loG=c1>=c0?$('m0'):$('m1'),near=Math.abs(c1-c0)<0.25;
+  hiG.querySelectorAll('text').forEach(t=>{t.setAttribute('text-anchor',near?'start':'middle');t.setAttribute('x',near?-4:0)});
+  loG.querySelectorAll('text').forEach(t=>{t.setAttribute('text-anchor',near?'end':'middle');t.setAttribute('x',near?4:0)});
+  const close=Math.abs(c1-c0)<0.06;$('m0').style.opacity=close?0:1;
+  const exp=c1*pb+c0*(1-pb),inside=a>=lo-0.001&&a<=hi+0.001;
+  let t,x,k;
+  if(close){if(Math.abs(a-c1)<=0.1){t='Coherente';k=0;x='Sin relación: P(A) igual a las condicionadas.'}else{t='Incoherente';k=2;x=`P(A) debe quedar cerca de ${f(c1)}.`}}
+  else if(!inside){t='Incoherente';k=2;x=`P(A) debe quedar entre ${f(lo)} y ${f(hi)}.`}
+  else if(Math.abs(a-exp)>0.15){t='Coherente, con diferencia';k=1;x=`P(A) queda entre las condicionadas. Con P(B) = ${f(pb)}, P(A) calculada = ${f(Math.round(exp*20)/20)}.`}
+  else{t='Coherente';k=0;x='P(A) queda entre P(A/no B) y P(A/B).'}
+  const v=$('verdict');v.style.setProperty('--v',['var(--ok)','var(--mid)','var(--bad)'][k]);v.style.setProperty('--vbg',['#e3f4e9','#fbf1cf','#fbe3e1'][k]);
+  v.querySelector('h4').textContent=t;v.querySelector('p').textContent=x;
+  $('dot').setAttribute('fill',k===2?'#fbe3e1':'#eef59b');
+  $('mix').innerHTML=`P(A/B) × P(B) + P(A/no B) × (1 − P(B)) = ${f(c1)} × ${f(pb)} + ${f(c0)} × ${f(Math.round((1-pb)*100)/100)} = <b>${f(Math.round(exp*100)/100)}</b>`;
+}
+ids.forEach(id=>$(id).addEventListener('input',()=>{document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed','false'));update()}));
+document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#presets button').forEach(x=>x.setAttribute('aria-pressed',x===b));setVals(b.dataset.v.split(',').map(Number))}));
+update();
+
+// ---- brutas y netas
+{
+const fmt=v=>v.toFixed(2).replace('.',',');
+const rows=[['V1-H2',0.70,0.66],['V2-H1',0.60,0.61],['V3-H3',0.50,0.42],['V4-H1',0.40,0.39],['V5-H2',0.65,0.52],['V6-H1',0.45,0.47]];
+const tb=$('netRows');
+tb.innerHTML=rows.map(([h,b,n])=>`<tr><th scope="row">${h}</th><td><input type="text" inputmode="decimal" value="${fmt(b)}" aria-label="${h} bruta"></td><td><input type="text" inputmode="decimal" value="${fmt(n)}" aria-label="${h} neta"></td><td class="adj"></td></tr>`).join('');
+function net(){tb.querySelectorAll('tr').forEach(tr=>{const [b,n]=[...tr.querySelectorAll('input')].map(x=>Math.min(1,Math.max(0,parseFloat(String(x.value).replace(',','.'))||0)));const d=n-b;const a=tr.querySelector('.adj');a.textContent=(d>0?'+':d<0?'−':'')+fmt(Math.abs(d));a.style.fontWeight=800})}
+tb.addEventListener('input',net);net();
+}
+// ---- sensibilidad
+{
+const inf=[['V1',.42],['V2',.31],['V5',.24],['V3',.18],['V6',.13],['V4',.09]],dep=[['V4',.38],['V3',.30],['V6',.26],['V2',.22],['V5',.19],['V1',.10]];
+const draw=(id,d)=>{const m=Math.max(...d.map(x=>x[1]));$(id).innerHTML=d.map(([h,v])=>`<div class="r"><span><b>${h}</b></span><span class="b"><i style="--w:${v/m*100}%"></i></span><span>${v.toFixed(2).replace('.',',')}</span></div>`).join('')};
+draw('sensInf',inf);draw('sensDep',dep);
+}
+// ---- histograma horizontal
+{
+const pct=v=>(v*100).toFixed(1).replace('.',',')+' %',f3=v=>v.toFixed(3).replace('.',',');
+function demo(){const n=6,p=[.7,.6,.55,.5,.65,.45],out=[];for(let v=(1<<n)-1;v>=0;v--){const b=[...v.toString(2).padStart(n,'0')].map(Number);let w=b.reduce((a,x,i)=>a*(x?p[i]:1-p[i]),1);if(b[0]&&b[1])w*=1.7;if(!b[0]&&b[3])w*=.4;if(b[0]&&b[4])w*=1.5;if(!b[2]&&!b[3])w*=1.3;if(b[5]&&b[1])w*=1.3;w=Math.pow(w,1.6);out.push({code:b.join(''),w})}const s=out.reduce((a,x)=>a+x.w,0);out.forEach(x=>x.p=x.w/s);return{n,data:out}}
+let st={...demo(),order:'prob',cut:.8,all:false};st.bet='1'.repeat(st.n);
+const numOf=c=>(1<<c.length)-parseInt(c,2);
+function render(){
+  const {data,n}=st,sorted=[...data].sort((a,b)=>b.p-a.p);
+  let acc=0;const core=new Set();for(const s of sorted){if(acc>=st.cut-1e-9)break;core.add(s.code);acc+=s.p}
+  const cum=new Map();let run=0;sorted.forEach(s=>{run+=s.p;cum.set(s.code,run)});
+  let list=st.order==='prob'?sorted:[...data].sort((a,b)=>numOf(a.code)-numOf(b.code));
+  const limit=12,showAll=st.all||list.length<=limit;
+  let shown=showAll?list:list.slice(0,limit);
+  if(!showAll&&!shown.some(s=>s.code===st.bet)){const b=list.find(s=>s.code===st.bet);if(b)shown=[...shown,b]}
+  const mx=Math.max(...data.map(x=>x.p))||1;
+  $('hrows').innerHTML=shown.map(s=>`<div role="listitem" class="hrow ${s.code===st.bet?'bet':core.has(s.code)?'core':''}" aria-label="Escenario ${numOf(s.code)}, código ${s.code}, probabilidad ${f3(s.p)}${core.has(s.code)?', dentro del núcleo':''}${s.code===st.bet?', escenario apuesta':''}"><span class="k">${numOf(s.code)}</span><span class="c">${s.code}</span><span class="bar"><i style="--w:${Math.max(1,s.p/mx*100)}%"></i></span><span class="p">${f3(s.p)}</span><span class="s">${st.order==='prob'?pct(cum.get(s.code)):''}</span></div>`).join('');
+  $('moreBtn').hidden=list.length<=limit;$('moreBtn').textContent=st.all?'Ver solo los 12 primeros':`Ver los ${list.length} escenarios`;
+  const top=sorted[0];$('rTop').textContent=`N.º ${numOf(top.code)} · ${top.code} · ${f3(top.p)}`;
+  $('rCore').textContent=`${core.size} de ${data.length} suman ${pct(acc)}`;
+  const rank=sorted.findIndex(s=>s.code===st.bet)+1,bet=sorted[rank-1],inCore=core.has(st.bet);
+  $('rBet').textContent=bet?`N.º 1 · puesto ${rank} de ${data.length} · ${f3(bet.p)}`:'Sin datos';
+}
+$('moreBtn').onclick=()=>{st.all=!st.all;render()};
+$('cut').addEventListener('input',e=>{st.cut=e.target.value/100;$('ocut').value=e.target.value+' %';render()});
+const setOrd=o=>{st.order=o;$('ordNum').setAttribute('aria-pressed',o==='num');$('ordProb').setAttribute('aria-pressed',o==='prob');render()};
+$('ordNum').onclick=()=>setOrd('num');$('ordProb').onclick=()=>setOrd('prob');
+$('srcDemo').onclick=()=>{$('srcDemo').setAttribute('aria-pressed','true');$('srcPaste').setAttribute('aria-pressed','false');$('pasteBox').hidden=true;st={...st,...demo()};st.bet='1'.repeat(st.n);$('dataTag').textContent='Datos de ejemplo';render()};
+$('srcPaste').onclick=()=>{$('srcPaste').setAttribute('aria-pressed','true');$('srcDemo').setAttribute('aria-pressed','false');$('pasteBox').hidden=false;$('pasteArea').focus()};
+$('pasteGo').onclick=()=>{
+  const rows=[];
+  for(const line of $('pasteArea').value.split(/\n/)){const codes=line.match(/[01]{2,8}/g);if(!codes)continue;const code=codes.sort((a,b)=>b.length-a.length)[0];const nums=line.replace(code,' ').match(/\d+(?:[.,]\d+)?\s*%?/g);if(!nums)continue;const raw=nums[nums.length-1].trim();let v=parseFloat(raw.replace('%','').replace(',','.'));if(isNaN(v))continue;if(raw.endsWith('%')||v>1)v/=100;rows.push({code,p:v})}
+  if(rows.length<2){$('pasteMsg').textContent='No encontré códigos con probabilidades. Revise el formato.';return}
+  const lens={};rows.forEach(r=>lens[r.code.length]=(lens[r.code.length]||0)+1);
+  const n=+Object.keys(lens).sort((a,b)=>lens[b]-lens[a])[0];const map=new Map();rows.filter(r=>r.code.length===n).forEach(r=>map.set(r.code,r.p));
+  const data=[];for(let v=(1<<n)-1;v>=0;v--){const c=v.toString(2).padStart(n,'0');data.push({code:c,p:map.get(c)||0})}
+  const sum=data.reduce((a,x)=>a+x.p,0),missing=data.length-map.size;
+  st={...st,n,data,bet:'1'.repeat(n)};
+  $('pasteMsg').textContent=`Leí ${map.size} escenarios de ${n} hipótesis. Suma: ${f3(sum)}.${missing?` Faltan ${missing}; quedaron en 0.`:''}${Math.abs(sum-1)>0.02?' La suma debería ser 1: revise si copió todos los escenarios.':''}`;
+  $('dataTag').textContent='Sus datos';render();
+};
+render();
+}
+}
+</script>
+</body>
+</html>
